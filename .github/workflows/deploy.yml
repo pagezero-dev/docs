@@ -108,6 +108,7 @@ jobs:
     if: github.ref == 'refs/heads/main' || github.event.pull_request.draft == false
     environment:
       name: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
+      url: ${{ steps.deploy.outputs.deployment-url }}
     permissions:
       contents: read
       deployments: write
@@ -146,12 +147,16 @@ jobs:
         run: bun run build
 
       - name: 🚀 Deploy
+        id: deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ "$APP_ENV" = "production" ]; then
             bun run deploy
+            url="https://docs.pagezero.dev"
           else
-            bunx cf previews deploy ./dist
+            set -o pipefail
+            url=$(bunx cf previews deploy ./dist | tee /dev/stderr | jq -r '.preview_urls[0] // .deployment_urls[0]')
           fi
+          echo "deployment-url=$url" >> "$GITHUB_OUTPUT"
