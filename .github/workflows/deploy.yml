@@ -20,6 +20,7 @@ env:
   BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
   # This is used to determine the environment to deploy to
   APP_ENV: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
+  CF_SEND_TELEMETRY: "false"
 
 jobs:
   check:
@@ -147,8 +148,15 @@ jobs:
 
       - name: 🚀 Deploy
         id: deploy
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          command: ${{ env.APP_ENV == 'production' && 'deploy' || 'versions upload' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ "$APP_ENV" = "production" ]; then
+            bun run deploy
+            url="https://docs.pagezero.dev"
+          else
+            set -o pipefail
+            url=$(bunx cf previews deploy ./dist | tee /dev/stderr | jq -r '.preview_urls[0] // .deployment_urls[0]')
+          fi
+          echo "deployment-url=$url" >> "$GITHUB_OUTPUT"

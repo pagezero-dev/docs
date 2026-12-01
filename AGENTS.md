@@ -4,7 +4,7 @@ Guidelines for AI coding agents working in the PageZERO docs site (`docs.pagezer
 
 Astro + Starlight documentation for the PageZERO starter, deployed as static assets on Cloudflare Workers.
 
-**Stack**: Astro 6, Starlight, TypeScript, Oxlint, Oxfmt, Playwright, Wrangler
+**Stack**: Astro 7, Starlight, TypeScript, Oxlint, Oxfmt, Playwright, Cloudflare CLI (`cf`)
 **Site**: https://docs.pagezero.dev
 
 ## Layout
@@ -22,7 +22,7 @@ Astro + Starlight documentation for the PageZERO starter, deployed as static ass
 ├── e2e/                       # Playwright (`validate.spec.ts`)
 ├── public/                    # Favicons and other static files
 ├── astro.config.mjs           # Site, sidebar, markdown, Starlight
-└── wrangler.jsonc             # Cloudflare assets deploy from ./dist
+└── cloudflare.config.ts       # Worker name, compatibility date, asset routing
 ```
 
 Sidebar sections in `astro.config.mjs` autogenerate from those three directories. Adding a file is enough; only edit the sidebar config for a new top-level section.
@@ -78,12 +78,13 @@ bun run check:fix    # oxlint --fix + oxfmt
 bun run dev          # Astro dev server (port 3000)
 bun run build        # production build → ./dist
 bun run preview      # preview the build
-bun run start        # wrangler dev --port 3000
+bun run start        # astro preview --port 3000 (serves ./dist)
+bun run deploy       # cf deploy ./dist
 bun run test:e2e     # local Playwright
 bun run test:smoke   # deployed Playwright
 ```
 
-CI is `.github/workflows/deploy.yml` (check → e2e → deploy). `main` is production; PRs are preview (`wrangler versions upload`).
+CI is `.github/workflows/deploy.yml` (check → e2e → deploy). `main` is production (`cf deploy ./dist`); PRs are preview (`cf previews deploy ./dist`). `cf` loads `cloudflare.config.ts` with Node, not Bun.
 
 ## Environment
 

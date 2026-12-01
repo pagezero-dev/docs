@@ -2,6 +2,7 @@
 dist/
 .reports/
 .wrangler/
+.cloudflare/
 # generated types
 .astro/
 
