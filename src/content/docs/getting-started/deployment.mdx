@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-import { Aside, Steps, Badge, Tabs, TabItem } from "@astrojs/starlight/components"
+import { Aside, Steps } from "@astrojs/starlight/components"
 
 PageZERO is built specifically for Cloudflare's infrastructure, leveraging Cloudflare Workers for compute and Cloudflare D1 for database storage.
 
@@ -18,48 +18,54 @@ You can deploy manually or set up automated deployments through a GitHub Actions
 
 1. **Create a Cloudflare account** - sign up at [dash.cloudflare.com](https://dash.cloudflare.com/sign-up/) if you don't have one yet.
 
-1. **Login to Cloudflare** - in your project root directory, authenticate via the `wrangler` CLI:
+1. **Login to Cloudflare** - in your project root directory, authenticate via the `cf` CLI:
 
    ```sh
-   bunx wrangler login
+   bunx cf auth login
    ```
 
-1. **Reset your `wrangler.json` config** - initialise the config for your project:
+1. **Update Cloudflare configuration** - edit `packages/config/cloudflare/production.ts` and `packages/config/cloudflare/preview.ts`:
+
+   - Set `workerName` to your project name
+   - Set `CLOUDFLARE_TURNSTILE_PUBLIC_KEY` and `NEWSLETTER_SEGMENT_ID` to empty strings (optional; you can set them later)
+   - Remove each `d1[].id` so the first deploy can provision the databases
+
+1. **Deploy your app** - Vite-build, then deploy for _production_ and _preview_:
 
    ```sh
-   bun setup:wrangler
-   ```
-
-   <Aside type="note">
-     Skip this step if you initialised your project via `bunx pagezero@latest init` - the CLI
-     already ran this for you.
-   </Aside>
-
-1. **Deploy your app** - deploy for _preview_ and _production_ environments:
-
-   ```sh
-   bun run deploy:preview
+   bun run build --mode production
+   bun run deploy --mode production
    ```
 
    ```sh
-   bun run deploy:production
+   bun run build --mode preview
+   bun run deploy --mode preview
    ```
 
    <Aside type="note">
-     Wrangler automatically provisions resources defined in `wrangler.json` (such as D1 databases)
-     on first deploy. No separate database creation step is needed. See [Automatic
-     Provisioning](https://developers.cloudflare.com/workers/wrangler/configuration/#automatic-provisioning)
-     for details.
+     `cf deploy` automatically provisions resources defined in `cloudflare.config.ts` (such as D1
+     databases) on first deploy. See [Develop, build, and
+     deploy](https://developers.cloudflare.com/cf/projects/).
    </Aside>
 
-1. **Migrate your database** - run migrations for _preview_ and _production_ environments:
+1. **Set D1 database IDs** - copy each provisioned UUID onto `d1[].id` in `packages/config/cloudflare/production.ts` and `packages/config/cloudflare/preview.ts`:
 
    ```sh
-   bun run db:migrate --env preview --remote
+   bunx cf d1 list --name <workerName>-production
    ```
 
    ```sh
-   bun run db:migrate --env production --remote
+   bunx cf d1 list --name <workerName>-preview
+   ```
+
+1. **Migrate your database** - apply migrations to the remote preview and production databases:
+
+   ```sh
+   bun run db:migrate --mode preview
+   ```
+
+   ```sh
+   bun run db:migrate --mode production
    ```
 
 1. **Your app is now ready! 🎉** - with its core functionality.
@@ -103,7 +109,7 @@ specific version of your app for each PR.
     ```
 
     <Aside type="note">
-      `CLOUDFLARE_ACCOUNT_ID` value can be obtained through `bunx wrangler whoami` command.
+      `CLOUDFLARE_ACCOUNT_ID` value can be obtained through `bunx cf auth whoami`.
     </Aside>
 
 1.  **Add repository secret** - set your Cloudflare API token:
@@ -121,7 +127,7 @@ specific version of your app for each PR.
       account / Account API Tokens". You will need to create a new token there. The token will
       require the following permissions: `D1:Edit`, `Workers Scripts:Edit`. The secret for
       Dependabot needs to be set separately; otherwise, Dependabot PRs will not perform preview
-      deployments.
+      deployments. CI authenticates with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
     </Aside>
 
 1.  **Done! 🎉**
