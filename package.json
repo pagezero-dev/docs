@@ -9,7 +9,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "start": "wrangler dev --port 3000",
+    "start": "astro preview --port 3000",
+    "deploy": "cf deploy ./dist",
     "setup": "bun install && playwright install --with-deps chromium",
     "setup:reset": "git clean -fdxq && bun run setup",
     "git:clean": "git branch -l | grep -v 'main' | xargs git branch -D",
@@ -28,8 +29,8 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
+    "cf": "1.0.0-rc.7",
     "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
-    "wrangler": "4.169.1"
+    "oxlint": "1.96.0"
   }
 }
