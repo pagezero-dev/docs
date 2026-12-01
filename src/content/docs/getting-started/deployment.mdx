@@ -24,11 +24,23 @@ You can deploy manually or set up automated deployments through a GitHub Actions
    bunx cf auth login
    ```
 
-1. **Update Cloudflare configuration** - edit `packages/config/cloudflare/production.ts` and `packages/config/cloudflare/preview.ts`:
+1. **Update `packages/config/cloudflare`** - edit `production.ts` and `preview.ts`:
 
    - Set `workerName` to your project name
    - Set `CLOUDFLARE_TURNSTILE_PUBLIC_KEY` and `NEWSLETTER_SEGMENT_ID` to empty strings (optional; you can set them later)
    - Remove each `d1[].id` so the first deploy can provision the databases
+
+1. **Update `cloudflare.config.ts`** - comment out optional `bindings.secret()` entries so the first deploy does not require them:
+
+   ```ts
+   // cloudflare.config.ts worker.env
+   // BETTER_AUTH_SECRET: bindings.secret(),
+   // OTP_SECRET: bindings.secret(),
+   // RESEND_API_KEY: bindings.secret(),
+   // POLAR_ACCESS_TOKEN: bindings.secret(),
+   // POLAR_WEBHOOK_SECRET: bindings.secret(),
+   // CLOUDFLARE_TURNSTILE_SECRET_KEY: bindings.secret(),
+   ```
 
 1. **Deploy your app** - Vite-build, then deploy for _production_ and _preview_:
 
