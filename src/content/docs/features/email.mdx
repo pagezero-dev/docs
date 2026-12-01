@@ -37,6 +37,8 @@ For production and preview environments:
    bunx cf workers secrets update RESEND_API_KEY --mode production --text "<your-resend-api-key>"
    ```
 
+   Then uncomment `RESEND_API_KEY: bindings.secret()` in `cloudflare.config.ts`.
+
 5. **Configure the sender address** - set `email.from` in `packages/config/production.ts`:
 
    ```ts

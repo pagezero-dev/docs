@@ -46,6 +46,8 @@ Payment integration powered by **[Polar.sh](https://polar.sh/)** via the **Bette
    bunx cf workers secrets update POLAR_WEBHOOK_SECRET --mode production --text "<your-polar-webhook-secret>"
    ```
 
+   Then uncomment `POLAR_ACCESS_TOKEN: bindings.secret()` and `POLAR_WEBHOOK_SECRET: bindings.secret()` in `cloudflare.config.ts`.
+
 6. **Configure your products** - add them to `packages/config/production.ts` and `packages/config/preview.ts`:
 
    ```ts
