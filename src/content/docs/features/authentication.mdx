@@ -27,7 +27,7 @@ For production and preview environments:
 2. **Add `BETTER_AUTH_SECRET`**:
 
    ```sh
-   bun generate:secret | bunx wrangler preview base-config secret put BETTER_AUTH_SECRET --worker-name pagezero
+   bun generate:secret | bunx wrangler preview base-config secret put BETTER_AUTH_SECRET --worker-name <worker-name>
    ```
 
    ```sh
@@ -43,7 +43,7 @@ For production and preview environments:
    - Add `CLOUDFLARE_TURNSTILE_SECRET_KEY` as a secret:
 
    ```sh
-   bunx wrangler preview base-config secret put CLOUDFLARE_TURNSTILE_SECRET_KEY --worker-name pagezero
+   bunx wrangler preview base-config secret put CLOUDFLARE_TURNSTILE_SECRET_KEY --worker-name <worker-name>
    ```
 
    ```sh
