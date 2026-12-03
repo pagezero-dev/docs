@@ -132,20 +132,20 @@ The database package is structured to support multiple D1 databases. Each databa
    d1: [
      {
        binding: "DB_MAIN",
-       name: `${workerName}-production`,
+       name: "pagezero-production",
        id: "your-production-db-main-uuid",
        migrationsDir: "./packages/db/main/migrations",
      },
      {
        binding: "DB_SECONDARY",
-       name: `${workerName}-secondary-production`,
+       name: "pagezero-secondary-production",
        id: "your-production-db-secondary-uuid",
        migrationsDir: "./packages/db/secondary/migrations",
      },
    ]
    ```
 
-   Preview, development, and e2e spread and override the same array. Local development needs a UUID v4 persist id (`cf` rejects Wrangler's `<DATABASE_ID>` placeholder). Keep `DB_MAIN` as a static binding in `cloudflare.config.ts` (spread-only D1s are missing from `Env`); add a static `bindings.d1()` entry there for `DB_SECONDARY` as well:
+   Preview and development override the same array with inlined names (`pagezero-preview`, `pagezero-development`). e2e spreads development and does not override D1. Local development needs a UUID v4 persist id (`cf` rejects Wrangler's `<DATABASE_ID>` placeholder). Keep `DB_MAIN` as a static binding in `cloudflare.config.ts` (spread-only D1s are missing from `Env`); add a static `bindings.d1()` entry there for `DB_SECONDARY` as well:
 
    ```ts
    // cloudflare.config.ts worker.env

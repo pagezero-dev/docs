@@ -27,11 +27,11 @@ For production and preview environments:
 2. **Add `BETTER_AUTH_SECRET`**:
 
    ```sh
-   bunx cf workers secrets update BETTER_AUTH_SECRET --mode preview --text "$(bun generate:secret)"
+   bun generate:secret | bunx wrangler preview base-config secret put BETTER_AUTH_SECRET --worker-name <worker-name>
    ```
 
    ```sh
-   bunx cf workers secrets update BETTER_AUTH_SECRET --mode production --text "$(bun generate:secret)"
+   bun generate:secret | bunx cf workers secrets update BETTER_AUTH_SECRET --mode production --type secret_text
    ```
 
    Then uncomment `BETTER_AUTH_SECRET: bindings.secret()` in `cloudflare.config.ts`.
@@ -43,7 +43,7 @@ For production and preview environments:
    - Add `CLOUDFLARE_TURNSTILE_SECRET_KEY` as a secret:
 
    ```sh
-   bunx cf workers secrets update CLOUDFLARE_TURNSTILE_SECRET_KEY --mode preview --text "<your-turnstile-secret-key>"
+   bunx wrangler preview base-config secret put CLOUDFLARE_TURNSTILE_SECRET_KEY --worker-name <worker-name>
    ```
 
    ```sh

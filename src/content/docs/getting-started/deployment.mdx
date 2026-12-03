@@ -24,9 +24,10 @@ You can deploy manually or set up automated deployments through a GitHub Actions
    bunx cf auth login
    ```
 
-1. **Update `packages/config/cloudflare`** - edit `production.ts` and `preview.ts`:
+1. **Set Worker and D1 identity** - production and previews share one Worker named in `cloudflare.config.ts`. D1 names stay per mode in `packages/config/cloudflare`:
 
-   - Set `workerName` to your project name
+   - In `cloudflare.config.ts`, set `worker().name` (`name: "pagezero"`) to your project name
+   - Edit `packages/config/cloudflare/production.ts` and `preview.ts`: set D1 `name` to `<project-name>-production` / `<project-name>-preview`
    - Set `CLOUDFLARE_TURNSTILE_PUBLIC_KEY` and `NEWSLETTER_SEGMENT_ID` to empty strings (optional; you can set them later)
    - Remove each `d1[].id` so the first deploy can provision the databases
 
@@ -46,12 +47,12 @@ You can deploy manually or set up automated deployments through a GitHub Actions
 
    ```sh
    bun run build --mode production
-   bun run deploy --mode production
+   bun run deploy:production
    ```
 
    ```sh
    bun run build --mode preview
-   bun run deploy --mode preview
+   bun run deploy:preview
    ```
 
    <Aside type="note">
@@ -63,11 +64,11 @@ You can deploy manually or set up automated deployments through a GitHub Actions
 1. **Set D1 database IDs** - copy each provisioned UUID onto `d1[].id` in `packages/config/cloudflare/production.ts` and `packages/config/cloudflare/preview.ts`:
 
    ```sh
-   bunx cf d1 list --name <workerName>-production
+   bunx cf d1 list --name <project-name>-production
    ```
 
    ```sh
-   bunx cf d1 list --name <workerName>-preview
+   bunx cf d1 list --name <project-name>-preview
    ```
 
 1. **Migrate your database** - apply migrations to the remote preview and production databases:
