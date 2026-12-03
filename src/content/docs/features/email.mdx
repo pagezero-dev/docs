@@ -30,11 +30,11 @@ For production and preview environments:
 4. **Add the secret** - add `RESEND_API_KEY` as a secret in Cloudflare for _preview_ and _production_ environments:
 
    ```sh
-   bunx wrangler preview base-config secret put RESEND_API_KEY --worker-name <worker-name>
+   bunx cf workers secrets update RESEND_API_KEY --mode production
    ```
 
    ```sh
-   bunx cf workers secrets update RESEND_API_KEY --mode production --text "<your-resend-api-key>"
+   bunx wrangler preview base-config secret put RESEND_API_KEY --worker-name <worker-name>
    ```
 
    Then uncomment `RESEND_API_KEY: bindings.secret()` in `cloudflare.config.ts`.
