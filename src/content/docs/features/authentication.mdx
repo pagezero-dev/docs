@@ -31,7 +31,7 @@ For production and preview environments:
    ```
 
    ```sh
-   bunx cf workers secrets update BETTER_AUTH_SECRET --mode production --text "$(bun generate:secret)"
+   bun generate:secret | bunx cf workers secrets update BETTER_AUTH_SECRET --mode production --type secret_text
    ```
 
    Then uncomment `BETTER_AUTH_SECRET: bindings.secret()` in `cloudflare.config.ts`.
