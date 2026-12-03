@@ -47,12 +47,12 @@ You can deploy manually or set up automated deployments through a GitHub Actions
 
    ```sh
    bun run build --mode production
-   bun run deploy --mode production
+   bun run deploy:production
    ```
 
    ```sh
    bun run build --mode preview
-   bunx cf previews deploy --prebuilt --mode preview
+   bun run deploy:preview
    ```
 
    <Aside type="note">
