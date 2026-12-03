@@ -36,7 +36,7 @@ Payment integration powered by **[Polar.sh](https://polar.sh/)** via the **Bette
 
 4. **Configure webhooks** - create a webhook endpoint pointing to `/api/auth/polar/webhooks` and enable these events: `order.paid`, `order.refunded`, `subscription.active`, `subscription.revoked`
 
-5. **Add the webhook secret** - add `POLAR_WEBHOOK_SECRET` as a production Worker secret and a Previews Base secret:
+5. **Add the webhook secret** - add `POLAR_WEBHOOK_SECRET` as a secret in Cloudflare for _preview_ and _production_ environments:
 
    ```sh
    bunx wrangler preview base-config secret put POLAR_WEBHOOK_SECRET --worker-name pagezero

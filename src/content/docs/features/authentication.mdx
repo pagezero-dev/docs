@@ -24,7 +24,7 @@ For production and preview environments:
 
 1. **Set up email delivery** - OTP codes are sent via email, so email delivery must be configured for authentication to work in production. Follow the [Email setup guide](/features/email#setup) first.
 
-2. **Add `BETTER_AUTH_SECRET`** - production Worker secret, and Previews Base (new previews):
+2. **Add `BETTER_AUTH_SECRET`**:
 
    ```sh
    bun generate:secret | bunx wrangler preview base-config secret put BETTER_AUTH_SECRET --worker-name pagezero
@@ -40,7 +40,7 @@ For production and preview environments:
 
    - [Add a Turnstile widget](https://dash.cloudflare.com/?to=/:account/turnstile) in the Cloudflare dashboard
    - Set `CLOUDFLARE_TURNSTILE_PUBLIC_KEY` on `vars` in `packages/config/cloudflare/production.ts` (preview, development, and e2e spread and override)
-   - Add `CLOUDFLARE_TURNSTILE_SECRET_KEY` as a production Worker secret and a Previews Base secret:
+   - Add `CLOUDFLARE_TURNSTILE_SECRET_KEY` as a secret:
 
    ```sh
    bunx wrangler preview base-config secret put CLOUDFLARE_TURNSTILE_SECRET_KEY --worker-name pagezero

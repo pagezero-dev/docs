@@ -27,7 +27,7 @@ For production and preview environments:
 
 3. **Generate an API key** - create an API key in the Resend dashboard
 
-4. **Add the secret** - add `RESEND_API_KEY` as a production Worker secret and a Previews Base secret:
+4. **Add the secret** - add `RESEND_API_KEY` as a secret in Cloudflare for _preview_ and _production_ environments:
 
    ```sh
    bunx wrangler preview base-config secret put RESEND_API_KEY --worker-name pagezero
