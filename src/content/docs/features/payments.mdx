@@ -27,11 +27,11 @@ Payment integration powered by **[Polar.sh](https://polar.sh/)** via the **Bette
    <Aside type="note">The token requires the `checkouts:read` and `checkouts:write` scopes.</Aside>
 
    ```sh
-   bunx wrangler preview base-config secret put POLAR_ACCESS_TOKEN --worker-name <worker-name>
+   bunx cf workers secrets update POLAR_ACCESS_TOKEN --mode production
    ```
 
    ```sh
-   bunx cf workers secrets update POLAR_ACCESS_TOKEN --mode production --text "<your-polar-access-token>"
+   bunx wrangler preview base-config secret put POLAR_ACCESS_TOKEN --worker-name <worker-name>
    ```
 
 4. **Configure webhooks** - create a webhook endpoint pointing to `/api/auth/polar/webhooks` and enable these events: `order.paid`, `order.refunded`, `subscription.active`, `subscription.revoked`
@@ -39,11 +39,11 @@ Payment integration powered by **[Polar.sh](https://polar.sh/)** via the **Bette
 5. **Add the webhook secret** - add `POLAR_WEBHOOK_SECRET` as a secret in Cloudflare for _preview_ and _production_ environments:
 
    ```sh
-   bunx wrangler preview base-config secret put POLAR_WEBHOOK_SECRET --worker-name <worker-name>
+   bunx cf workers secrets update POLAR_WEBHOOK_SECRET --mode production
    ```
 
    ```sh
-   bunx cf workers secrets update POLAR_WEBHOOK_SECRET --mode production --text "<your-polar-webhook-secret>"
+   bunx wrangler preview base-config secret put POLAR_WEBHOOK_SECRET --worker-name <worker-name>
    ```
 
    Then uncomment `POLAR_ACCESS_TOKEN: bindings.secret()` and `POLAR_WEBHOOK_SECRET: bindings.secret()` in `cloudflare.config.ts`.
