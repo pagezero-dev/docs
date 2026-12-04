@@ -11,7 +11,7 @@ import { Steps, Aside, FileTree, Badge } from "@astrojs/starlight/components"
 Before getting started, make sure you have the following installed:
 
 - [**Node.js**](https://nodejs.org/): Version 24 or higher
-- [**Bun**](https://bun.com/): Version 1.4 or higher
+- [**Bun**](https://bun.com/): 1.4 via [mise](https://mise.jdx.dev/) / `.tool-versions`
 
 If you're not sure how to install Node.js or Bun, check out the [Node and Bun setup](#node-and-bun-setup) section.
 
@@ -109,7 +109,7 @@ A **package** is a module that owns utilities or UI components shared across mul
 - `bun run test` - executes unit tests
 - `bun run test:watch` - run unit tests in watch mode
 - `bun run test:e2e:ui` - executes browser tests in UI mode, perfect for development
-- `bun run check` - format check, lint, and type check
-- `bun run check:fix` - auto-fix format/lint, then type check
+- `bun run check` - format check, lint, and type check (`oxfmt --check && oxlint && tsc`)
+- `bun run check:fix` - auto-fix format and lint (`oxfmt && oxlint --fix`; does not typecheck)
 - `bun run storybook` - boots Storybook
 - `bun run doctor` - runs all basic sanity checks: format, lint, types, unit tests, and e2e tests

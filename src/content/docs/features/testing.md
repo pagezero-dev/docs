@@ -40,10 +40,10 @@ End-to-end tests verify complete user flows by automating a real browser. They t
 
 ## Smoke Tests
 
-Smoke tests are lightweight checks that run against deployed environments to verify a deployment succeeded. They test critical paths like page loading and basic functionality. Smoke tests (`*.smoke.spec.ts`) are triggered automatically in CI after deployment.
+Smoke tests are lightweight checks that run against deployed environments to verify a deployment succeeded. They test critical paths like page loading and basic functionality. The starter file is `e2e/smoke.spec.ts` (Playwright `testMatch: /.*smoke.spec.ts/`). CI runs them after deploy when `CLOUDFLARE_ACCESS_CLIENT_ID` is set.
 
 Run them locally against a deployed environment:
 
 ```bash
-TEST_PAGE_URL=https://your-app.pages.dev bun run test:smoke
+TEST_PAGE_URL=https://your-app.workers.dev bun run test:smoke
 ```

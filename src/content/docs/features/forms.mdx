@@ -25,24 +25,26 @@ Type-safe form handling that ties together **[TanStack Start](https://tanstack.c
 
 <Steps>
 
-1. Define the schema:
+1. Define the schema in the feature `rpc/` file (never in a route `component` file):
 
    ```tsx
+   // apps/contact/rpc/submit.ts
    import { z } from "zod"
 
-   const contactFormSchema = z.object({
+   export const contactFormSchema = z.object({
      email: z.email(),
      message: z.string().min(1),
    })
    ```
 
-1. Create a server function and validate the incoming `FormData` with `parseFormData`:
+1. Create a server function in the same `rpc/` file and validate the incoming `FormData` with `parseFormData`:
 
    ```tsx
+   // apps/contact/rpc/submit.ts
    import { createServerFn } from "@tanstack/react-start"
    import { parseFormData } from "@/form"
 
-   const contactFormAction = createServerFn({ method: "POST" })
+   export const contactFormAction = createServerFn({ method: "POST" })
      .validator((data: FormData) => parseFormData(contactFormSchema, data))
      .handler(async ({ data }) => {
        // `data` is fully typed: { email: string; message: string }
@@ -54,7 +56,10 @@ Type-safe form handling that ties together **[TanStack Start](https://tanstack.c
 1. Build the form component with `useFormAction`:
 
    ```tsx
+   // apps/contact/components/contact-form.tsx
    import { useFormAction } from "@/form"
+
+   import { contactFormAction, contactFormSchema } from "../rpc/submit"
 
    function ContactForm() {
      const { data, error, isPending, onSubmit, fields } = useFormAction(
@@ -94,8 +99,11 @@ Type-safe form handling that ties together **[TanStack Start](https://tanstack.c
 The third argument to `useFormAction` is forwarded to TanStack Query's `useMutation`, so you can hook into the mutation lifecycle:
 
 ```tsx
+// apps/contact/components/contact-form.tsx
 import { useQueryClient } from "@tanstack/react-query"
 import { useFormAction } from "@/form"
+
+import { contactFormAction, contactFormSchema } from "../rpc/submit"
 
 function ContactForm() {
   const queryClient = useQueryClient()

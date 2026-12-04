@@ -33,10 +33,12 @@ flowchart LR
 
 **Environments**
 
-| Branch      | Environment | Database      | URL                |
-| ----------- | ----------- | ------------- | ------------------ |
-| `main`      | Production  | Production D1 | Your custom domain |
-| PR branches | Preview     | Preview D1    | `*.workers.dev`    |
+| Branch      | Environment | Database      | URL             |
+| ----------- | ----------- | ------------- | --------------- |
+| `main`      | Production  | Production D1 | `*.workers.dev` |
+| PR branches | Preview     | Preview D1    | `*.workers.dev` |
+
+Production `websiteUrl` is a `*.workers.dev` URL until you attach a custom domain.
 
 Draft PRs only run quality checks and tests. Database migrations and deployments are skipped until the PR is marked as ready for review.
 
@@ -67,13 +69,3 @@ If your preview environment is protected by Cloudflare Zero Trust (see above), c
 4. Add `CLOUDFLARE_ACCESS_CLIENT_SECRET` as a GitHub Actions secret
 
 The pipeline uses these credentials to authenticate requests against protected URLs.
-
-## Preview Database Reset
-
-A separate workflow can reset the preview database to a clean state. Trigger it manually from GitHub Actions when needed:
-
-1. Go to Actions → "Reset preview database"
-2. Click "Run workflow"
-3. Select the `main` branch
-
-This cleans the database, runs migrations, and seeds with fresh data.

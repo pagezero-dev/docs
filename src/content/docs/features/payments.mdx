@@ -46,7 +46,12 @@ Payment integration powered by **[Polar.sh](https://polar.sh/)** via the **Bette
    bunx wrangler preview base-config secret put POLAR_WEBHOOK_SECRET --worker-name <worker-name>
    ```
 
-   Then uncomment `POLAR_ACCESS_TOKEN: bindings.secret()` and `POLAR_WEBHOOK_SECRET: bindings.secret()` in `cloudflare.config.ts`.
+   <Aside type="note">
+     Preview secrets go on Previews Base via Wrangler. `cf previews` has no secrets command, and `cf
+     workers secrets update --mode preview` updates the production Worker.
+   </Aside>
+
+   Polar is commented in the starter. Uncomment `POLAR_ACCESS_TOKEN: bindings.secret()` and `POLAR_WEBHOOK_SECRET: bindings.secret()` in `cloudflare.config.ts`.
 
 6. **Configure your products** - add them to `packages/config/production.ts` and `packages/config/preview.ts`:
 

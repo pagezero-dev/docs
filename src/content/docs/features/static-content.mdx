@@ -115,41 +115,40 @@ Legal documents live in `apps/brand/content/legal/`. Each file is served at `/le
 
 Frontmatter is a named JS export from the `.mdx` file rather than YAML. This allows importing local image assets processed by Vite and referencing the live config object directly in the content.
 
-```mdx
-import cover from "../assets/my-cover.svg"
+```mdx title="apps/brand/content/legal/privacy.mdx"
 import config from "../../../../packages/config"
 
 export const frontmatter = {
-  title: "Page title",
-  date: "2026-06-01",
-  imgSrc: cover, // imported Vite asset
-  projectName: config.core.projectName, // live config value
+  title: "Privacy Policy",
+  date: "2026-01-01",
 }
 
-Markdown body starts here.
+This policy applies to {config.core.projectName}.
 ```
+
+Path aliases do not work in `.mdx`. Count directories from the file to the repo root: legal MDX is four levels (`apps/brand/content/legal/`), so `../../../../packages/config`. A file in `apps/docs/content/` would use `../../../packages/config`. Blog posts import assets the same way, with a relative path.
 
 The shape is enforced by the Zod schema defined in `content/index.ts`. Missing or malformed fields throw at load time rather than silently producing a broken page.
 
 ## Static Prerendering
 
-`vite.config.ts` ships with prerendering scaffolded and ready to enable. When turned on, TanStack Start generates static HTML for the matched routes at build time, which Cloudflare serves directly with minimal TTFB.
+`vite.config.ts` ships with prerendering and sitemap generation commented as scaffold. Uncomment `prerender` to have TanStack Start generate static HTML for the matched routes at build time, which Cloudflare serves directly with minimal TTFB.
+
+Do not import `packages/config` (or `@/config`) from `vite.config.ts`. The Cloudflare Vite plugin adds that import graph to `server.fs.deny`, and `/` returns 500. Hardcode `websiteUrl` for sitemap `host`, or leave `sitemap` commented.
 
 ```ts title="vite.config.ts"
-import config from "./packages/config"
-
 tanstackStart({
-  prerender: {
-    enabled: true,
-    crawlLinks: true,
-    filter: ({ path }) =>
-      ["/", "/payments/success"].includes(path) ||
-      ["/blog", "/legal"].some((prefix) => path.startsWith(prefix)),
-  },
-  sitemap: {
-    enabled: true,
-    host: config.core.websiteUrl,
-  },
+  // prerender: {
+  //   enabled: true,
+  //   crawlLinks: true,
+  //   filter: ({ path }) =>
+  //     ["/", "/payments/success"].includes(path) ||
+  //     ["/blog", "/legal"].some((prefix) => path.startsWith(prefix)),
+  // },
+  // sitemap: {
+  //   enabled: true,
+  //   host: "https://your-app.workers.dev",
+  // },
 })
 ```
 
@@ -165,6 +164,6 @@ tanstackStart({
 // This will fail
 import { Button } from "@/ui/button"
 
-// Use a relative path instead
-import { Button } from "../../packages/ui/button"
+// Use a relative path instead (from apps/blog/content or apps/docs/content)
+import { Button } from "../../../packages/ui/button"
 ```
