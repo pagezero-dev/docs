@@ -62,7 +62,7 @@ export const Route = createFileRoute("/_brand-layout/")({
 
 1. User enters their email in the `NewsletterSignup` component
 2. If Turnstile is configured, bot verification runs before the request reaches the server
-3. The server signs a confirmation payload `{ email, expiresAt }` using `OTP_SECRET` and sends a confirmation email via Resend
+3. The server signs a confirmation payload `{ email, expiresAt }` using `BETTER_AUTH_SECRET` and sends a confirmation email via Resend
 4. The user clicks the link in the email and lands on `/newsletter/confirm`
 5. The server verifies the link signature and checks it has not expired (30-minute window)
 6. The user clicks **Confirm subscription**
