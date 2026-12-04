@@ -31,16 +31,19 @@ You can deploy manually or set up automated deployments through a GitHub Actions
    - Set `CLOUDFLARE_TURNSTILE_PUBLIC_KEY` and `NEWSLETTER_SEGMENT_ID` to empty strings (optional; you can set them later)
    - Remove each `d1[].id` so the first deploy can provision the databases
 
-1. **Update `cloudflare.config.ts`** - comment out optional `bindings.secret()` entries so the first deploy does not require them:
+1. **Update `cloudflare.config.ts`** - the starter already binds `BETTER_AUTH_SECRET`, `RESEND_API_KEY`, and `CLOUDFLARE_TURNSTILE_SECRET_KEY` with `bindings.secret()`. Comment those three out so the first deploy does not require secrets. Polar (`POLAR_ACCESS_TOKEN`, `POLAR_WEBHOOK_SECRET`) is already commented:
 
    ```ts
    // cloudflare.config.ts worker.env
    // BETTER_AUTH_SECRET: bindings.secret(),
    // RESEND_API_KEY: bindings.secret(),
+   // Polar is optional. Already commented in the starter.
    // POLAR_ACCESS_TOKEN: bindings.secret(),
    // POLAR_WEBHOOK_SECRET: bindings.secret(),
    // CLOUDFLARE_TURNSTILE_SECRET_KEY: bindings.secret(),
    ```
+
+   Uncomment each required secret when you enable that feature.
 
 1. **Deploy your app** - Vite-build, then deploy for _production_ and _preview_:
 
@@ -50,9 +53,16 @@ You can deploy manually or set up automated deployments through a GitHub Actions
    ```
 
    ```sh
-   bun run build --mode preview
+   CLOUDFLARE_PREVIEW_BUILD=true bun run build --mode preview
    bun run deploy:preview
    ```
+
+   <Aside type="note">
+     `bun run deploy:preview` is `cf previews deploy --prebuilt --mode preview`. Vite `--mode
+     preview` still writes Build Output `isPreview: false`, so the preview build needs
+     `CLOUDFLARE_PREVIEW_BUILD=true`. CI sets that env var automatically. Production stays `bun run
+     build --mode production` then `bun run deploy:production` (no preview env var).
+   </Aside>
 
    <Aside type="note">
      `cf deploy` automatically provisions resources defined in `cloudflare.config.ts` (such as D1

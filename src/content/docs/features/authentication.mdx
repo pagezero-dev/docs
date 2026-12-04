@@ -2,7 +2,7 @@
 title: Authentication
 ---
 
-import { Steps } from "@astrojs/starlight/components"
+import { Aside, Steps } from "@astrojs/starlight/components"
 
 Built-in authentication powered by **[Better Auth](https://www.better-auth.com/)**, using **OTP (One-Time Password)** via email. No passwords to store or reset. Users don't need to remember credentials. Sessions, cookies, and access control are handled by Better Auth with a TanStack Start integration.
 
@@ -34,12 +34,17 @@ For production and preview environments:
    bun generate:secret | bunx wrangler preview base-config secret put BETTER_AUTH_SECRET --worker-name <worker-name>
    ```
 
-   Then uncomment `BETTER_AUTH_SECRET: bindings.secret()` in `cloudflare.config.ts`.
+   <Aside type="note">
+     Preview secrets go on Previews Base via Wrangler. `cf previews` has no secrets command, and `cf
+     workers secrets update --mode preview` updates the production Worker.
+   </Aside>
+
+   The starter already binds `BETTER_AUTH_SECRET: bindings.secret()`. If you commented it out for the first deploy, uncomment it.
 
 3. **(Optional) Enable Captcha** - protect the login page against bots with [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/). The captcha appears automatically when configured, and always passes in local development.
 
    - [Add a Turnstile widget](https://dash.cloudflare.com/?to=/:account/turnstile) in the Cloudflare dashboard
-   - Set `CLOUDFLARE_TURNSTILE_PUBLIC_KEY` on `vars` in `packages/config/cloudflare/production.ts` (preview, development, and e2e spread and override)
+   - Set `CLOUDFLARE_TURNSTILE_PUBLIC_KEY` on `vars` in `packages/config/cloudflare/production.ts`. Preview only overrides D1, so it keeps the production public key. Development and e2e override `vars`.
    - Add `CLOUDFLARE_TURNSTILE_SECRET_KEY` as a secret:
 
    ```sh
@@ -50,7 +55,7 @@ For production and preview environments:
    bunx wrangler preview base-config secret put CLOUDFLARE_TURNSTILE_SECRET_KEY --worker-name <worker-name>
    ```
 
-   Then uncomment `CLOUDFLARE_TURNSTILE_SECRET_KEY: bindings.secret()` in `cloudflare.config.ts`.
+   The starter already binds `CLOUDFLARE_TURNSTILE_SECRET_KEY: bindings.secret()`. If you commented it out for the first deploy, uncomment it.
 
 </Steps>
 
@@ -138,11 +143,11 @@ function MyComponent() {
 **On the server**, use a server function with `requireUserId` and `getUserById`:
 
 ```tsx
+// apps/dashboard/rpc/get-page-data.ts
 import { createServerFn } from "@tanstack/react-start"
-import { requireUserId } from "@/auth"
-import { getUserById } from "@/auth"
+import { getUserById, requireUserId } from "@/auth"
 
-const getPageData = createServerFn({ method: "GET" }).handler(async () => {
+export const getPageData = createServerFn({ method: "GET" }).handler(async () => {
   const userId = await requireUserId()
   const user = await getUserById(userId)
   // ...

@@ -19,11 +19,14 @@ Good SEO helps search engines understand and rank your content. Proper meta tags
 
 ## Configuration
 
-Global SEO settings are defined in `packages/config/production.ts`:
+Global SEO settings live on `CoreConfig` in `packages/config/production.ts`. The starter sets `supportEmail`, `websiteUrl`, `projectName`, `darkMode`, and `appTitle`. `appDescription` and `appKeywords` are optional; add them when you want `apps/root.tsx` to emit those meta tags:
 
 ```ts
 core: {
+  supportEmail: "support@yourdomain.com",
   websiteUrl: "https://www.example.com",
+  projectName: "My App",
+  darkMode: true,
   appTitle: "My App - A description of what it does",
   appDescription: "A longer description for search engines",
   appKeywords: ["keyword1", "keyword2", "keyword3"],

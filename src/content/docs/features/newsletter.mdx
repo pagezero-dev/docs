@@ -22,7 +22,7 @@ Newsletter subscription powered by **[Resend](https://resend.com/)**. Collect em
 
 2. **Resend audience segment** - in the Resend dashboard, create an **Audience** and inside it create a **Segment**, then copy the segment ID.
 
-3. **Add the segment ID** - set `NEWSLETTER_SEGMENT_ID` on `vars` in `packages/config/cloudflare/production.ts`. Preview, development, and e2e spread and override:
+3. **Add the segment ID** - set `NEWSLETTER_SEGMENT_ID` on `vars` in `packages/config/cloudflare/production.ts`. Preview only overrides D1, so it keeps the production segment ID. Development and e2e override `vars`:
 
    ```ts
    // packages/config/cloudflare/production.ts

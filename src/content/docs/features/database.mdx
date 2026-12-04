@@ -28,11 +28,12 @@ bun run db:reset            # Delete all migrations and regenerate from scratch
 Use `getMainDb()` from `@/db/main` to access the Drizzle ORM instance. Call it inside server functions:
 
 ```tsx
+// apps/auth/rpc/list-users.ts
 import { createServerFn } from "@tanstack/react-start"
 import { getMainDb } from "@/db/main"
 import { user } from "@/db/main/schema"
 
-const listUsers = createServerFn({ method: "GET" }).handler(async () => {
+export const listUsers = createServerFn({ method: "GET" }).handler(async () => {
   const db = getMainDb()
   return db.select().from(user).all()
 })
@@ -48,10 +49,10 @@ Database schemas are defined in feature modules and then aggregated at `packages
 
 - apps/
   - auth/db/schema.ts Better Auth tables (user, session, account, verification)
-  - newsletter/db/schema.ts Newsletter tables
+  - brand/db/schema.ts Empty export (placeholder)
 - packages/db/
   - main/
-    - schema.ts Main database schema
+    - schema.ts Barrel re-exports auth and brand schemas
     - migrations/ Generated SQL migrations
 
 </FileTree>
@@ -87,11 +88,15 @@ export const user = sqliteTable("user", {
    })
    ```
 
-1. Export it from `packages/db/main/schema.ts`:
+1. Add the export to the barrel in `packages/db/main/schema.ts` (that is how new tables are wired):
 
    ```ts
+   export * from "@/auth/db/schema"
+   export * from "@/brand/db/schema"
    export * from "@/blog/db/schema"
    ```
+
+   Newsletter signup is HMAC + Resend and has no tables.
 
 1. Generate a migration:
 
