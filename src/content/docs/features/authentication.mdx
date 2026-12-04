@@ -43,7 +43,7 @@ For production and preview environments:
    - Add `CLOUDFLARE_TURNSTILE_SECRET_KEY` as a secret:
 
    ```sh
-   bunx cf workers secrets update CLOUDFLARE_TURNSTILE_SECRET_KEY --mode production
+   bunx cf workers secrets update CLOUDFLARE_TURNSTILE_SECRET_KEY --mode production --type secret_text
    ```
 
    ```sh
