@@ -29,7 +29,7 @@ Sidebar sections in `astro.config.mjs` autogenerate from those three directories
 
 ## Hard rules
 
-- Document the starter (`pagezero` repo). Do not invent APIs, flags, or features that are not in that codebase.
+- Document the starter (`stack` repo). Do not invent APIs, flags, or features that are not in that codebase.
 - Code samples must match starter conventions: `@/` imports, `createServerFn` in `rpc/` (never in route files), `*.server.ts` is server-only, mutations via `@/form`.
 - Pages live in `src/content/docs/`. Use `.mdx` when importing Starlight components; `.md` is fine for prose-only pages.
 - Prefer Starlight components (`Steps`, `Aside`, `FileTree`, `Badge`, `LinkButton`, `Tabs`) over custom Astro pages.

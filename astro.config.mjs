@@ -32,7 +32,7 @@ export default defineConfig({
         {
           icon: "github",
           label: "GitHub",
-          href: "https://github.com/pagezero-dev/pagezero",
+          href: "https://github.com/pagezero-dev/stack",
         },
         {
           icon: "x.com",
