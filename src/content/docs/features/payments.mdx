@@ -93,9 +93,9 @@ The `productId` must match a key in your `payments.products` config.
 
 **Webhook events handled:**
 
-| Event                  | Action                                 |
-| ---------------------- | -------------------------------------- |
-| `order.paid`           | Grant role, send access granted email  |
-| `subscription.active`  | Grant role, send access granted email  |
+| Event                  | Action                                                                                                                       |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `order.paid`           | Grant role, send access granted email                                                                                        |
+| `subscription.active`  | Grant role, send access granted email                                                                                        |
 | `order.refunded`       | Full one-time refund: revoke role, send access revoked email. Partial one-time and subscription-invoice refunds: keep access |
-| `subscription.revoked` | Revoke role, send access revoked email |
+| `subscription.revoked` | Revoke role, send access revoked email                                                                                       |
