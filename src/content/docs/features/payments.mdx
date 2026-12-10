@@ -69,7 +69,7 @@ Payment integration powered by **[Polar.sh](https://polar.sh/)** via the **Bette
 
 </Steps>
 
-Each product maps to a user role via `userRoleToGrant`. When a customer completes payment, they're automatically granted the corresponding role (see [permissions](/features/permissions)). The role is automatically revoked on refund or subscription cancellation.
+Each product maps to a user role via `userRoleToGrant`. When a customer completes payment, they're automatically granted the corresponding role (see [permissions](/features/permissions)). The role is revoked on subscription cancellation (`subscription.revoked`) and on a full one-time refund. Partial one-time refunds and subscription-invoice refunds leave access in place.
 
 ## CheckoutButton
 
@@ -97,5 +97,5 @@ The `productId` must match a key in your `payments.products` config.
 | ---------------------- | -------------------------------------- |
 | `order.paid`           | Grant role, send access granted email  |
 | `subscription.active`  | Grant role, send access granted email  |
-| `order.refunded`       | Revoke role, send access revoked email |
+| `order.refunded`       | Full one-time refund: revoke role, send access revoked email. Partial one-time and subscription-invoice refunds: keep access |
 | `subscription.revoked` | Revoke role, send access revoked email |
