@@ -10,7 +10,7 @@ Newsletter subscription powered by **[Resend](https://resend.com/)**. Collect em
 
 - Double opt-in confirmation via email
 - Bot protection with Cloudflare Turnstile (optional)
-- Signed, expiring confirmation links
+- Encrypted, expiring confirmation links
 - Resend contacts and audience segment integration
 - Ready-to-use `NewsletterSignup` form component
 
@@ -62,8 +62,8 @@ export const Route = createFileRoute("/_brand-layout/")({
 
 1. User enters their email in the `NewsletterSignup` component
 2. If Turnstile is configured, bot verification runs before the request reaches the server
-3. The server signs a JWT `{ email }` with `signJWT` from `better-auth/crypto`, using `BETTER_AUTH_SECRET` and a 30-minute expiry, then sends a confirmation email via Resend
-4. The user clicks the link in the email and lands on `/newsletter/confirm?token=<jwt>`
-5. The server verifies the token with `verifyJWT`. Expiry is the JWT `exp` claim (30-minute window)
+3. The server encodes a JWT `{ email }` with `symmetricEncodeJWT` from `better-auth/crypto`, using `BETTER_AUTH_SECRET` and a 30-minute expiry, then sends a confirmation email via Resend
+4. The user clicks the link in the email and lands on `/newsletter/confirm?token=<token>`
+5. The server decodes the token with `symmetricDecodeJWT`. Expiry is the JWT `exp` claim (30-minute window)
 6. The user clicks **Confirm subscription**
 7. The server adds the contact to Resend and to the configured segment
