@@ -41,7 +41,7 @@ For production and preview environments:
 
    The starter already binds `BETTER_AUTH_SECRET: bindings.secret()`. If you commented it out for the first deploy, uncomment it.
 
-3. **(Optional) Enable Captcha** - protect public email-OTP authentication against bots with [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/). The widget appears on `/login` when configured. When `CLOUDFLARE_TURNSTILE_SECRET_KEY` is set, public email-OTP Better Auth endpoints require a Turnstile token — not only the login page. Leave the secret unset or empty to skip verification (local development and e2e). With the secret set, missing or invalid tokens fail closed with `403` `{ code: "FORBIDDEN", message: "Human verification failed" }`.
+3. **(Optional) Enable Captcha** - protect public email-OTP authentication against bots with [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/). The captcha appears on `/login` when configured, and always passes in local development. When the secret is set, public email-OTP Better Auth endpoints require a token as well — not only the login page.
 
    - [Add a Turnstile widget](https://dash.cloudflare.com/?to=/:account/turnstile) in the Cloudflare dashboard
    - Set `CLOUDFLARE_TURNSTILE_PUBLIC_KEY` on `vars` in `packages/config/cloudflare/production.ts`. Preview only overrides D1, so it keeps the production public key. Development and e2e override `vars`.
@@ -57,19 +57,19 @@ For production and preview environments:
 
    The starter already binds `CLOUDFLARE_TURNSTILE_SECRET_KEY: bindings.secret()`. If you commented it out for the first deploy, uncomment it.
 
-   Direct `POST`s to `/api/auth/email-otp/*` and `/api/auth/sign-in/email-otp` must send the widget token in the `cf-turnstile-response` header (`x-turnstile-token` is accepted as a fallback). The login RPC forwards the form field onto that header. Polar `/polar/webhooks`, `/checkout`, and `/customer/portal` are not gated.
+   Callers of `/api/auth/email-otp/*` and `/api/auth/sign-in/email-otp` should send the token in the `cf-turnstile-response` header.
 
 </Steps>
 
 ## Architecture
 
-| Piece            | Location                                | Purpose                                                                                                                                                                                       |
-| ---------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Server instance  | `apps/auth/auth.server.ts`              | Better Auth config (email OTP, admin AC, Polar plugins, Turnstile plugin, TanStack Start cookies)                                                                                             |
-| Turnstile plugin | `apps/auth/plugins/turnstile.server.ts` | Better Auth before-hook that gates public email-OTP HTTP and in-process `auth.api.*`                                                                                                          |
-| Client           | `apps/auth/auth.ts`                     | Better Auth React client (email OTP, admin, Polar)                                                                                                                                            |
-| Access control   | `apps/auth/access.ts`                   | Roles and content permissions (`user`, `admin`, `premium`, `elite`)                                                                                                                           |
-| API catch-all    | `/api/auth/$`                           | Better Auth HTTP endpoints (sessions, OTP, Polar webhooks, checkout, portal). Public email-OTP POSTs are Turnstile-gated when the secret is set; Polar webhook, checkout, and portal are not. |
+| Piece            | Location                                | Purpose                                                                                                 |
+| ---------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Server instance  | `apps/auth/auth.server.ts`              | Better Auth config (email OTP, admin AC, Polar plugins, Turnstile plugin, TanStack Start cookies)       |
+| Turnstile plugin | `apps/auth/plugins/turnstile.server.ts` | Gates public email-OTP HTTP and `auth.api.*`                                                            |
+| Client           | `apps/auth/auth.ts`                     | Better Auth React client (email OTP, admin, Polar)                                                      |
+| Access control   | `apps/auth/access.ts`                   | Roles and content permissions (`user`, `admin`, `premium`, `elite`)                                     |
+| API catch-all    | `/api/auth/$`                           | Better Auth HTTP endpoints. OTP POSTs are Turnstile-gated; Polar webhook, checkout, and portal are not. |
 
 ## API
 
