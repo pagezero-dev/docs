@@ -32,7 +32,7 @@ flowchart TB
 | Compute        | Server-side rendering, API routes | [Workers](https://developers.cloudflare.com/workers/)                    |
 | Database       | Data persistence                  | [D1](https://developers.cloudflare.com/d1/) (SQLite)                     |
 | Static files   | JS, CSS, images                   | [Assets](https://developers.cloudflare.com/workers/static-assets/) (CDN) |
-| Bot protection | Form spam prevention              | [Turnstile](https://developers.cloudflare.com/turnstile/)                |
+| Bot protection | Auth and form spam prevention     | [Turnstile](https://developers.cloudflare.com/turnstile/)                |
 
 ## Why Cloudflare?
 
