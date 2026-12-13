@@ -59,6 +59,8 @@ For production and preview environments:
 
    Callers of `/api/auth/email-otp/*` and `/api/auth/sign-in/email-otp` should send the token in the `cf-turnstile-response` header.
 
+   The `/login` widget is `<Turnstile siteKey={cloudflareTurnstilePublicKey} resetAfter={isPending} />` from `@/cloudflare/turnstile`. When `isPending` from `useFormAction` settles, the widget resets so the next attempt gets a fresh token.
+
 </Steps>
 
 ## Architecture
