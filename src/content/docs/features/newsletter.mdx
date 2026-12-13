@@ -48,6 +48,16 @@ import { NewsletterSignup } from "@/newsletter/components/newsletter-signup"
 
 If `cloudflareTurnstilePublicKey` is not provided, bot protection is disabled.
 
+When the key is set, the form renders the widget from `@/cloudflare/turnstile`:
+
+```tsx
+import { Turnstile } from "@/cloudflare/turnstile"
+
+;<Turnstile siteKey={cloudflareTurnstilePublicKey} resetAfter={isPending} />
+```
+
+`resetAfter` is `isPending` from `useFormAction`. When submit settles (`true` → `false`), the widget resets so a retry gets a fresh single-use token. It does not remount.
+
 The component is already embedded on the home page. Its public key is loaded via a route loader:
 
 ```tsx

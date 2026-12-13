@@ -34,6 +34,8 @@ flowchart TB
 | Static files   | JS, CSS, images                   | [Assets](https://developers.cloudflare.com/workers/static-assets/) (CDN) |
 | Bot protection | Auth and form spam prevention     | [Turnstile](https://developers.cloudflare.com/turnstile/)                |
 
+Login and newsletter signup both use `<Turnstile />` from `@/cloudflare/turnstile`. Pass `resetAfter={isPending}` from `useFormAction` so the widget resets after a submit settles and the next attempt gets a fresh single-use token. Server-side `validateTurnstile` from the same module is unchanged.
+
 ## Why Cloudflare?
 
 **Performance:** Code runs in [300+ data centers](https://www.cloudflare.com/network/) worldwide. Users connect to the nearest edge location, reducing latency significantly compared to traditional hosting.
