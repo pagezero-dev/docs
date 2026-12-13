@@ -38,7 +38,7 @@ Newsletter subscription powered by **[Resend](https://resend.com/)**. Collect em
 
 ## NewsletterSignup
 
-Drop the signup form anywhere in your app. It handles Turnstile, form state, loading, and success/error messages internally.
+Drop the signup form anywhere in your app. It handles Turnstile, form state, loading, and success/error messages internally. When a public key is set, that is `<Turnstile siteKey={cloudflareTurnstilePublicKey} resetAfter={isPending} />` from `@/cloudflare/turnstile`.
 
 ```tsx
 import { NewsletterSignup } from "@/newsletter/components/newsletter-signup"
@@ -47,16 +47,6 @@ import { NewsletterSignup } from "@/newsletter/components/newsletter-signup"
 ```
 
 If `cloudflareTurnstilePublicKey` is not provided, bot protection is disabled.
-
-When the key is set, the form renders the widget from `@/cloudflare/turnstile`:
-
-```tsx
-import { Turnstile } from "@/cloudflare/turnstile"
-
-;<Turnstile siteKey={cloudflareTurnstilePublicKey} resetAfter={isPending} />
-```
-
-`resetAfter` is `isPending` from `useFormAction`. When submit settles (`true` → `false`), the widget resets so a retry gets a fresh single-use token. It does not remount.
 
 The component is already embedded on the home page. Its public key is loaded via a route loader:
 
